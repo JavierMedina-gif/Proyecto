@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+<meta charset="utf-8"><meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Lumina Control</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Plus Jakarta Sans -->
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline-variant": "#ccc3d8",
+                        "on-primary-fixed": "#25005a",
+                        "surface-variant": "#e0e3e5",
+                        "surface-tint": "#732ee4",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-fixed": "#341100",
+                        "on-surface": "#191c1e",
+                        "outline": "#7b7487",
+                        "inverse-surface": "#2d3133",
+                        "inverse-on-surface": "#eff1f3",
+                        "secondary-fixed": "#6bff8f",
+                        "secondary": "#006e2f",
+                        "on-secondary-fixed": "#002109",
+                        "tertiary-fixed": "#ffdbca",
+                        "primary-fixed-dim": "#d2bbff",
+                        "on-error-container": "#93000a",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-high": "#e6e8ea",
+                        "on-tertiary-fixed-variant": "#783200",
+                        "on-primary-container": "#ede0ff",
+                        "on-background": "#191c1e",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed-variant": "#005321",
+                        "on-primary-fixed-variant": "#5a00c6",
+                        "surface-bright": "#f7f9fb",
+                        "on-secondary-container": "#007432",
+                        "inverse-primary": "#d2bbff",
+                        "surface-container-highest": "#e0e3e5",
+                        "background": "#f7f9fb",
+                        "tertiary": "#843700",
+                        "error-container": "#ffdad6",
+                        "tertiary-container": "#aa4900",
+                        "surface-container": "#eceef0",
+                        "surface-container-low": "#f2f4f6",
+                        "on-surface-variant": "#4a4455",
+                        "primary": "#630ed4",
+                        "surface": "#f7f9fb",
+                        "tertiary-fixed-dim": "#ffb690",
+                        "surface-dim": "#d8dadc",
+                        "secondary-fixed-dim": "#4ae176",
+                        "primary-container": "#7c3aed",
+                        "on-tertiary-container": "#ffdecf",
+                        "on-error": "#ffffff",
+                        "secondary-container": "#6bff8f",
+                        "error": "#ba1a1a",
+                        "primary-fixed": "#eaddff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "card-gap": "1rem",
+                        "inline-padding": "1rem",
+                        "element-gap": "0.75rem",
+                        "section-margin": "2rem",
+                        "container-padding": "1.25rem"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "section-label": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "caption": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "section-label": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "800"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "500"}],
+                        "caption": ["12px", {"lineHeight": "16px", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 48;
+        }
+        
+        .color-wheel-container {
+            position: relative;
+            width: 240px;
+            height: 240px;
+            border-radius: 50%;
+            background: conic-gradient(#ff0000, #ff8000, #ffff00, #80ff00, #00ff00, #00ff80, #00ffff, #0080ff, #0000ff, #8000ff, #ff00ff, #ff0080, #ff0000);
+            cursor: pointer;
+            transition: opacity 0.3s ease;
+        }
+        
+        .color-wheel-inner {
+            position: absolute;
+            inset: 20px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .color-selector {
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            background: white;
+            border: 2px solid white;
+            border-radius: 50%;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            top: 0;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+        }
+
+        .light-glow {
+            filter: drop-shadow(0 0 15px currentColor);
+            transition: color 0.2s ease, filter 0.2s ease;
+        }
+
+        .custom-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #ffffff;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            border: 2px solid currentColor;
+        }
+
+        .disabled-overlay {
+            pointer-events: none;
+            opacity: 0.4;
+            filter: grayscale(0.5);
+            transition: all 0.3s ease;
+        }
+
+        .wheel-disabled {
+            opacity: 0.3;
+            pointer-events: none;
+            filter: grayscale(0.7);
+        }
+
+        @keyframes radar-pulse {
+            0% { transform: scale(0.8); opacity: 0.8; }
+            100% { transform: scale(1.5); opacity: 0; }
+        }
+        .radar-ring {
+            animation: radar-pulse 2s infinite ease-out;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md min-h-screen pb-10">
+<!-- Top App Bar -->
+<header class="fixed top-0 w-full z-50 bg-surface shadow-[0px_4px_20px_rgba(0,0,0,0.05)] flex items-center justify-between px-container-padding h-16">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary font-bold">hub</span>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Lumina Control</h1>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-1 text-on-surface-variant" id="wifi-status">
+<span class="material-symbols-outlined text-xl text-secondary" id="wifi-icon">wifi</span>
+</div>
+</div>
+</header>
+<main class="pt-24 px-container-padding max-w-md mx-auto space-y-card-gap">
+<!-- Connection Section -->
+<section id="connection-area">
+<!-- Disconnected State -->
+<div class="block hidden" id="state-disconnected">
+<button class="w-full bg-primary text-on-primary py-4 px-6 rounded-xl font-body-lg flex items-center justify-center gap-3 shadow-lg active:scale-95 transition-transform" onclick="startScanning()">
+<span class="material-symbols-outlined">bluetooth_searching</span>
+                Vincular Dispositivo
+            </button>
+</div>
+<!-- Bluetooth Scanning State -->
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-[0px_4px_20px_rgba(0,0,0,0.05)] border border-outline-variant/30 hidden" id="state-scanning">
+<div class="flex flex-col items-center gap-6">
+<div class="relative w-24 h-24 flex items-center justify-center">
+<div class="absolute inset-0 bg-primary/20 rounded-full radar-ring"></div>
+<div class="absolute inset-0 bg-primary/10 rounded-full radar-ring" style="animation-delay: 1s;"></div>
+<div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-on-primary z-10">
+<span class="material-symbols-outlined animate-pulse">bluetooth</span>
+</div>
+</div>
+<div class="text-center">
+<h3 class="font-headline-md text-lg text-on-surface">Conectando...</h3>
+<p class="text-caption text-on-surface-variant">Estableciendo vínculo seguro con ESP32-Audio-Server</p>
+</div>
+<div class="w-full space-y-2 mt-2 hidden" id="found-devices-list">
+<p class="text-[10px] font-bold text-on-surface-variant tracking-widest uppercase mb-2">Dispositivos encontrados</p>
+<button class="w-full flex items-center gap-3 p-3 bg-surface-container-low rounded-lg hover:bg-primary/5 transition-colors text-left" onclick="connectToDevice('ESP32-Audio-Server', '192.168.1.45')">
+<span class="material-symbols-outlined text-primary">router</span>
+<div class="flex-1">
+<p class="text-body-md font-bold">ESP32-Audio-Server</p>
+<p class="text-[10px] text-on-surface-variant">Intensidad de señal: Excelente</p>
+</div>
+<span class="material-symbols-outlined text-sm text-outline">chevron_right</span>
+</button>
+<button class="w-full flex items-center gap-3 p-3 bg-surface-container-low rounded-lg hover:bg-primary/5 transition-colors text-left" onclick="connectToDevice('Lumina-Controller', '192.168.1.12')">
+<span class="material-symbols-outlined text-primary">hub</span>
+<div class="flex-1">
+<p class="text-body-md font-bold">Lumina-Controller</p>
+<p class="text-[10px] text-on-surface-variant">Intensidad de señal: Media</p>
+</div>
+<span class="material-symbols-outlined text-sm text-outline">chevron_right</span>
+</button>
+<button class="w-full flex items-center gap-3 p-3 bg-surface-container-low rounded-lg hover:bg-primary/5 transition-colors text-left" onclick="connectToDevice('Smart-Bulb-XYZ', '192.168.1.88')">
+<span class="material-symbols-outlined text-primary">lightbulb</span>
+<div class="flex-1">
+<p class="text-body-md font-bold">Smart-Bulb-XYZ</p>
+<p class="text-[10px] text-on-surface-variant">Intensidad de señal: Débil</p>
+</div>
+<span class="material-symbols-outlined text-sm text-outline">chevron_right</span>
+</button>
+</div>
+<button class="text-primary font-bold text-caption uppercase tracking-wider mt-2" onclick="toggleConnection(false)">Cancelar</button>
+</div>
+</div>
+<!-- Connected State -->
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-[0px_4px_20px_rgba(0,0,0,0.05)] border border-outline-variant/30" id="state-connected">
+<div class="flex items-center gap-4">
+<div class="relative w-16 h-16 bg-primary/10 rounded-lg flex items-center justify-center border border-primary/20">
+<span class="material-symbols-outlined text-primary text-3xl">router</span>
+<div class="absolute -bottom-1 -right-1 w-4 h-4 bg-secondary rounded-full border-2 border-white"></div>
+</div>
+<div class="flex-1">
+<div class="flex items-center gap-1">
+<div class="w-2 h-2 bg-secondary rounded-full"></div>
+<span class="text-[10px] font-bold text-secondary tracking-widest uppercase">CONECTADO</span>
+</div>
+<h3 class="font-headline-md text-base text-on-surface" id="connected-device-name">ESP32-Audio-Server</h3>
+<p class="text-caption text-on-surface-variant" id="connected-device-ip">IP: 192.168.1.45</p>
+</div>
+<button class="border-2 border-secondary text-secondary font-bold text-[10px] px-3 py-2 rounded-lg hover:bg-secondary/5 active:scale-95 transition-all" onclick="toggleConnection(false)">
+                    DESVINCULAR
+                </button>
+</div>
+</div>
+</section>
+<!-- Controlled Content Canvas -->
+<div class="space-y-card-gap" id="control-canvas">
+<!-- Audio Section -->
+<div class="bg-surface-container-lowest rounded-xl shadow-[0px_4px_20px_rgba(0,0,0,0.05)] overflow-hidden">
+<div class="p-4 flex items-center gap-3">
+<div class="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">music_note</span>
+</div>
+<span class="font-section-label text-section-label text-primary uppercase">AUDIO</span>
+</div>
+<div class="px-4 pb-4 space-y-3">
+<!-- Audio Playlists -->
+<details class="group bg-surface-container-low rounded-lg">
+<summary class="list-none p-3 flex justify-between items-center cursor-pointer font-body-lg text-on-surface">
+<span class="">Audio Playlists</span>
+<span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="px-3 pb-3 space-y-2">
+<div class="flex items-center gap-3 p-2 bg-white rounded-md hover:bg-primary/5 transition-colors cursor-pointer" onclick="updateNowPlaying('Cumpleaños feliz')">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">play_circle</span>
+<span class="text-body-md">Cumpleaños feliz</span>
+</div>
+<div class="flex items-center gap-3 p-2 bg-white rounded-md hover:bg-primary/5 transition-colors cursor-pointer" onclick="updateNowPlaying('Que los cumplas feliz')">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">play_circle</span>
+<span class="text-body-md">Que los cumplas feliz</span>
+</div>
+<div class="flex items-center gap-3 p-2 bg-white rounded-md hover:bg-primary/5 transition-colors cursor-pointer" onclick="updateNowPlaying('Los globos')">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">play_circle</span>
+<span class="text-body-md">Los globos</span>
+</div>
+</div>
+</details>
+<!-- Quick Link Import -->
+<details class="group bg-surface-container-low rounded-lg" open="">
+<summary class="list-none p-3 flex justify-between items-center cursor-pointer font-body-lg text-on-surface">
+<span class="">Quick Link Import</span>
+<span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="px-3 pb-3">
+  <div class="flex gap-2">
+
+    <input
+      class="flex-1 text-body-md bg-white border border-outline-variant rounded-lg px-3 py-2 focus:ring-1 focus:ring-primary focus:border-primary outline-none"
+      id="quick-link-input"
+      onchange="if(this.value) {
+        document.getElementById('now-playing-title').innerText = 'Cargando título...';
+
+        setTimeout(() => {
+          document.getElementById('now-playing-title').innerText = 'Nuevo Audio Importado';
+        }, 1000);
+
+      }"
+      placeholder="https://www.youtube.com/watch?v=LtE76MJpMIM"
+      type="text"
+    >
+
+    <button
+      class="bg-primary text-on-primary px-3 py-2 rounded-lg flex items-center justify-center active:scale-95 transition-transform"
+      onclick="const val = document.getElementById('quick-link-input').value; if(val) updateNowPlaying(val);"
+    >
+      <span class="material-symbols-outlined">play_arrow</span>
+    </button>
+
+  </div>
+</div>
+</details>
+<!-- Simplified Media Player Bar -->
+<div class="bg-primary/5 p-4 rounded-xl border border-primary/10">
+<div class="flex flex-col items-center mb-4">
+<p class="font-bold text-body-lg text-primary truncate w-full text-center" id="now-playing-title">Cargando título...</p>
+</div>
+<div class="w-full h-1 bg-outline-variant rounded-full mb-5 relative">
+<div class="absolute h-full bg-primary rounded-full" style="width: 45%;"></div>
+<div class="absolute w-3 h-3 bg-primary border-2 border-white rounded-full shadow-md top-1/2 -translate-y-1/2" style="left: 45%;"></div>
+</div>
+<div class="flex items-center justify-center gap-8">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors text-2xl">skip_previous</button>
+<button class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-on-primary shadow-lg active:scale-90 transition-transform" onclick="togglePlayPause(this)">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors text-2xl">skip_next</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Volume Section -->
+<div class="bg-surface-container-lowest rounded-xl shadow-[0px_4px_20px_rgba(0,0,0,0.05)] p-5">
+<div class="flex items-center gap-3 mb-6">
+<div class="w-10 h-10 bg-secondary/10 rounded-full flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">volume_up</span>
+</div>
+<span class="font-section-label text-section-label text-secondary uppercase">VOLUMEN</span>
+</div>
+<div class="flex items-center gap-4 group">
+<span class="material-symbols-outlined text-on-surface-variant group-focus-within:text-secondary">volume_mute</span>
+<div class="flex-1 h-2 bg-outline-variant rounded-full relative">
+<input class="absolute w-full h-full opacity-0 cursor-pointer z-10 custom-slider" id="volume-slider" max="100" min="0" oninput="updateVolume(this.value)" type="range" value="70">
+<div class="absolute h-full bg-secondary rounded-full transition-all duration-75" id="volume-progress" style="width: 86%;"></div>
+<div class="absolute w-6 h-6 bg-white border-2 border-secondary rounded-full shadow-lg top-1/2 -translate-y-1/2 transition-all duration-75" id="volume-thumb" style="left: 86%; margin-left: -12px;"></div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-focus-within:text-secondary">volume_up</span>
+</div>
+</div>
+<!-- Lights Section -->
+<div class="bg-surface-container-lowest rounded-xl shadow-[0px_4px_20px_rgba(0,0,0,0.05)] p-5">
+<div class="flex justify-between items-center mb-8">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-tertiary/10 rounded-full flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined">lightbulb</span>
+</div>
+<span class="font-section-label text-section-label text-tertiary uppercase">LUCES</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" id="lightSwitch" onchange="updateLightsUIState()" type="checkbox">
+<div class="w-11 h-6 bg-outline-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-secondary"></div>
+</label>
+</div>
+<div class="flex flex-col items-center">
+<div class="color-wheel-container" id="colorWheel">
+<div class="color-selector" id="wheelSelector" style="left: 50%; top: 0px;"></div>
+<div class="color-wheel-inner">
+<span class="material-symbols-outlined text-[64px] light-glow text-[#FF0000]" id="lightbulbIcon" style="font-variation-settings: &quot;FILL&quot; 1; color: rgb(255, 0, 0);">lightbulb</span>
+</div>
+</div>
+<div class="mt-8 text-center w-full">
+<p class="text-caption uppercase font-extrabold tracking-[0.15em] text-on-surface-variant mb-2" id="colorLabel">COLOR SELECCIONADO</p>
+<span class="font-headline-md text-headline-md text-[#FF0000] block h-8" id="colorName" style="color: rgb(255, 0, 0);">Carmesí Intenso</span>
+<div class="flex justify-center gap-3 mt-6">
+<button class="show-btn flex-1 bg-secondary text-on-primary py-2 px-4 rounded-lg font-body-md font-bold shadow-md hover:opacity-90 active:scale-95 transition-all" onclick="selectShow(1)">Show 1</button>
+<button class="show-btn flex-1 bg-primary text-on-primary py-2 px-4 rounded-lg font-body-md font-bold shadow-md hover:opacity-90 active:scale-95 transition-all" onclick="selectShow(2)">Show 2</button>
+<button class="show-btn flex-1 bg-primary text-on-primary py-2 px-4 rounded-lg font-body-md font-bold shadow-md hover:opacity-90 active:scale-95 transition-all" onclick="selectShow(3)">Show 3</button>
+</div></div>
+</div>
+</div>
+</div>
+</main>
+<script>
+    let currentShow = 1;
+    let isConnected = false;
+
+    function startScanning() {
+        const disc = document.getElementById('state-disconnected');
+        const scan = document.getElementById('state-scanning');
+        disc.classList.add('hidden');
+        scan.classList.remove('hidden');
+        
+        // Simular retardo de búsqueda para mostrar los dispositivos
+        setTimeout(() => {
+            document.getElementById('found-devices-list').classList.remove('hidden');
+        }, 1500);
+    }
+
+    function connectToDevice(name, ip) {
+        // Simular animación de conexión
+        const scanHeader = document.querySelector('#state-scanning h3');
+        const scanSub = document.querySelector('#state-scanning p');
+        const list = document.getElementById('found-devices-list');
+        
+        list.classList.add('hidden');
+        scanHeader.innerText = "Conectando...";
+        scanSub.innerText = "Estableciendo vínculo seguro con " + name;
+
+        setTimeout(() => {
+            document.getElementById('connected-device-name').innerText = name;
+            document.getElementById('connected-device-ip').innerText = "IP: " + ip;
+            toggleConnection(true);
+        }, 1200);
+    }
+
+    function toggleConnection(connected) {
+        const disc = document.getElementById('state-disconnected');
+        const scan = document.getElementById('state-scanning');
+        const conn = document.getElementById('state-connected');
+        const canvas = document.getElementById('control-canvas');
+        const wifiIcon = document.getElementById('wifi-icon');
+        const list = document.getElementById('found-devices-list');
+
+        isConnected = connected;
+
+        if (connected) {
+            disc.classList.add('hidden');
+            scan.classList.add('hidden');
+            conn.classList.remove('hidden');
+            canvas.classList.remove('disabled-overlay');
+            wifiIcon.innerText = 'wifi';
+            wifiIcon.classList.add('text-secondary');
+        } else {
+            disc.classList.remove('hidden');
+            scan.classList.add('hidden');
+            conn.classList.add('hidden');
+            canvas.classList.add('disabled-overlay');
+            wifiIcon.innerText = 'wifi_off';
+            wifiIcon.classList.remove('text-secondary');
+            
+            // Reset scan state
+            list.classList.add('hidden');
+            document.querySelector('#state-scanning h3').innerText = "Buscando dispositivos...";
+        }
+    }
+
+    function updateVolume(val) {
+        const progress = document.getElementById('volume-progress');
+        const thumb = document.getElementById('volume-thumb');
+        progress.style.width = val + '%';
+        thumb.style.left = val + '%';
+    }
+
+    function togglePlayPause(btn) {
+        const icon = btn.querySelector('.material-symbols-outlined');
+        if (icon.innerText === 'pause') {
+            icon.innerText = 'play_arrow';
+        } else {
+            icon.innerText = 'pause';
+        }
+    }
+
+    function updateNowPlaying(title) {
+        document.getElementById('now-playing-title').innerText = title;
+    }
+
+    function selectShow(showNumber) {
+        currentShow = showNumber;
+        updateLightsUIState();
+    }
+
+    function updateLightsUIState() {
+        const isLightOn = document.getElementById('lightSwitch').checked;
+        const wheel = document.getElementById('colorWheel');
+        const colorNameEl = document.getElementById('colorName');
+        const colorLabelEl = document.getElementById('colorLabel');
+        const btns = document.querySelectorAll('.show-btn');
+
+        // Update Button Visuals
+        btns.forEach((btn, index) => {
+            if (index + 1 === currentShow) {
+                btn.classList.replace('bg-primary', 'bg-secondary');
+            } else {
+                btn.classList.replace('bg-secondary', 'bg-primary');
+            }
+        });
+
+        if (!isLightOn) {
+            wheel.classList.add('wheel-disabled');
+            colorNameEl.innerText = "Apagado";
+            colorNameEl.style.color = "#7b7487";
+        } else {
+            if (currentShow === 3) {
+                wheel.classList.add('wheel-disabled');
+                colorNameEl.innerText = "Secuencia Programada";
+                colorNameEl.style.color = "#630ed4"; // Primary theme color
+            } else {
+                wheel.classList.remove('wheel-disabled');
+                // Refresh the name based on current hue
+                updateColorName(currentHue);
+            }
+        }
+    }
+
+    const wheel = document.getElementById('colorWheel');
+    const selector = document.getElementById('wheelSelector');
+    const bulb = document.getElementById('lightbulbIcon');
+    const colorName = document.getElementById('colorName');
+
+    let isDragging = false;
+    let currentHue = 0;
+
+    function updateColorName(hue) {
+        let name = "";
+        let color = `hsl(${hue}, 100%, 50%)`;
+        
+        if (hue < 15 || hue > 345) name = "Carmesí Intenso";
+        else if (hue < 45) name = "Naranja Cálido";
+        else if (hue < 75) name = "Amarillo Sol";
+        else if (hue < 105) name = "Verde Lima";
+        else if (hue < 165) name = "Verde Esmeralda";
+        else if (hue < 195) name = "Cian Eléctrico";
+        else if (hue < 255) name = "Azul Zafiro";
+        else if (hue < 315) name = "Violeta Profundo";
+        else name = "Magenta Vivo";
+
+        if (document.getElementById('lightSwitch').checked && currentShow !== 3) {
+            colorName.innerText = name;
+            colorName.style.color = color;
+            bulb.style.color = color;
+        }
+    }
+
+    function handleColorInteraction(e) {
+        if (!document.getElementById('lightSwitch').checked || currentShow === 3) return;
+
+        const rect = wheel.getBoundingClientRect();
+        const center = { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        
+        const dx = clientX - center.x;
+        const dy = clientY - center.y;
+        const angle = Math.atan2(dy, dx) + Math.PI / 2;
+        currentHue = ((angle * 180) / Math.PI + 360) % 360;
+
+        const radius = rect.width / 2;
+        const posX = Math.sin(angle) * radius;
+        const posY = -Math.cos(angle) * radius;
+
+        selector.style.left = `calc(50% + ${posX}px)`;
+        selector.style.top = `calc(50% + ${posY}px)`;
+
+        updateColorName(currentHue);
+    }
+
+    wheel.addEventListener('mousedown', (e) => { 
+        isDragging = true; 
+        handleColorInteraction(e);
+    });
+    window.addEventListener('mouseup', () => isDragging = false);
+    window.addEventListener('mousemove', (e) => { if(isDragging) handleColorInteraction(e); });
+    
+    wheel.addEventListener('touchstart', (e) => { 
+        if (document.getElementById('lightSwitch').checked && currentShow !== 3) {
+            e.preventDefault(); 
+            isDragging = true; 
+            handleColorInteraction(e);
+        }
+    });
+    window.addEventListener('touchend', () => isDragging = false);
+    window.addEventListener('touchmove', (e) => { if(isDragging) handleColorInteraction(e); }, { passive: false });
+
+    // Initialize UI
+    selector.style.left = '50%';
+    selector.style.top = '0px';
+    updateLightsUIState();
+</script>
+
+
+</body></html>
